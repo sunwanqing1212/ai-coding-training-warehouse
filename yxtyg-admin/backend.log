@@ -1,0 +1,66 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::               (v2.7.18)
+
+2026-06-26 11:43:07.160 [background-preinit] INFO  org.hibernate.validator.internal.util.Version - HV000001: Hibernate Validator 6.2.5.Final
+2026-06-26 11:43:07.198 [main] INFO  com.jscm.yxtyg.YxtygApplication - Starting YxtygApplication v1.0.0 using Java 1.8.0_492 on sunwq with PID 10092 (C:\Users\sunwq\Documents\C-626\AI-coding-shizhankanban\yxtyg-admin\target\yxtyg-admin-1.0.0.jar started by sunwq in C:\Users\sunwq\Documents\C-626\AI-coding-shizhankanban\yxtyg-admin)
+2026-06-26 11:43:07.199 [main] DEBUG com.jscm.yxtyg.YxtygApplication - Running with Spring Boot v2.7.18, Spring v5.3.31
+2026-06-26 11:43:07.200 [main] INFO  com.jscm.yxtyg.YxtygApplication - No active profile set, falling back to 1 default profile: "default"
+2026-06-26 11:43:09.764 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat initialized with port(s): 10010 (http)
+2026-06-26 11:43:09.776 [main] INFO  org.apache.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-10010"]
+2026-06-26 11:43:09.779 [main] INFO  org.apache.catalina.core.StandardService - Starting service [Tomcat]
+2026-06-26 11:43:09.779 [main] INFO  org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.83]
+2026-06-26 11:43:09.967 [main] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-06-26 11:43:09.968 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 2682 ms
+ _ _   |_  _ _|_. ___ _ |    _ 
+| | |\/|_)(_| | |_\  |_)||_|_\ 
+     /               |         
+                        3.5.3.1 
+2026-06-26 11:43:13.286 [main] INFO  org.apache.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-10010"]
+2026-06-26 11:43:13.344 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat started on port(s): 10010 (http) with context path ''
+2026-06-26 11:43:13.359 [main] INFO  com.jscm.yxtyg.YxtygApplication - Started YxtygApplication in 6.925 seconds (JVM running for 7.571)
+====================================
+һ�������ר�����ݷ���ϵͳ�����ɹ���
+====================================
+2026-06-26 11:43:37.092 [http-nio-10010-exec-2] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-06-26 11:43:37.093 [http-nio-10010-exec-2] INFO  org.springframework.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-06-26 11:43:37.096 [http-nio-10010-exec-2] INFO  org.springframework.web.servlet.DispatcherServlet - Completed initialization in 2 ms
+2026-06-26 11:43:37.183 [http-nio-10010-exec-2] INFO  com.jscm.yxtyg.controller.DashboardController - 获取看板概览数据，月份：null
+2026-06-26 11:43:37.187 [http-nio-10010-exec-2] INFO  com.jscm.yxtyg.service.impl.DashboardServiceImpl - 获取看板数据，月份：null
+2026-06-26 11:43:37.236 [http-nio-10010-exec-2] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-06-26 11:43:37.550 [http-nio-10010-exec-2] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-06-26 11:43:37.560 [http-nio-10010-exec-2] DEBUG com.jscm.yxtyg.mapper.DashboardMapper.getAllCities - ==>  Preparing: SELECT DISTINCT city FROM t_experimenter WHERE city IS NOT NULL AND city != '' ORDER BY city
+2026-06-26 11:43:37.593 [http-nio-10010-exec-2] DEBUG com.jscm.yxtyg.mapper.DashboardMapper.getAllCities - ==> Parameters: 
+2026-06-26 11:43:37.670 [http-nio-10010-exec-2] DEBUG com.jscm.yxtyg.mapper.DashboardMapper.getAllCities - <==      Total: 0
+2026-06-26 11:43:37.679 [http-nio-10010-exec-2] DEBUG com.jscm.yxtyg.service.impl.DashboardServiceImpl - 获取到0个地市
+2026-06-26 11:43:37.684 [http-nio-10010-exec-2] DEBUG c.j.yxtyg.mapper.DashboardMapper.countDemandByCity - ==>  Preparing: SELECT city, COUNT(*) as count FROM t_work_order WHERE LEFT(order_no, 6) = ? GROUP BY city ORDER BY count DESC
+2026-06-26 11:43:37.685 [http-nio-10010-exec-2] DEBUG c.j.yxtyg.mapper.DashboardMapper.countDemandByCity - ==> Parameters: 202606(String)
+2026-06-26 11:43:37.694 [http-nio-10010-exec-2] DEBUG c.j.yxtyg.mapper.DashboardMapper.countDemandByCity - <==      Total: 0
+2026-06-26 11:43:37.767 [http-nio-10010-exec-2] DEBUG c.jscm.yxtyg.mapper.ReviewMeetingMapper.selectList - ==>  Preparing: SELECT id,demand_no,title,meeting_time,participants,content,create_time,update_time FROM t_review_meeting WHERE (meeting_time LIKE ?)
+2026-06-26 11:43:37.768 [http-nio-10010-exec-2] DEBUG c.jscm.yxtyg.mapper.ReviewMeetingMapper.selectList - ==> Parameters: 2026-06%(String)
+2026-06-26 11:43:37.773 [http-nio-10010-exec-2] DEBUG c.jscm.yxtyg.mapper.ReviewMeetingMapper.selectList - <==      Total: 0
+2026-06-26 11:43:37.773 [http-nio-10010-exec-2] DEBUG c.j.y.mapper.DashboardMapper.countTrainingByCity - ==>  Preparing: SELECT city, SUM(record_count) as count FROM t_training_report WHERE report_month = ? GROUP BY city ORDER BY count DESC
+2026-06-26 11:43:37.774 [http-nio-10010-exec-2] DEBUG c.j.y.mapper.DashboardMapper.countTrainingByCity - ==> Parameters: 2026-06(String)
+2026-06-26 11:43:37.780 [http-nio-10010-exec-2] DEBUG c.j.y.mapper.DashboardMapper.countTrainingByCity - <==      Total: 0
+2026-06-26 11:43:37.782 [http-nio-10010-exec-2] INFO  com.jscm.yxtyg.service.impl.DashboardServiceImpl - 看板数据获取完成，月份：202606
+2026-06-26 11:43:51.287 [http-nio-10010-exec-3] INFO  com.jscm.yxtyg.controller.DashboardController - 获取看板概览数据，月份：202606
+2026-06-26 11:43:51.289 [http-nio-10010-exec-3] INFO  com.jscm.yxtyg.service.impl.DashboardServiceImpl - 获取看板数据，月份：202606
+2026-06-26 11:43:51.294 [http-nio-10010-exec-3] DEBUG com.jscm.yxtyg.mapper.DashboardMapper.getAllCities - ==>  Preparing: SELECT DISTINCT city FROM t_experimenter WHERE city IS NOT NULL AND city != '' ORDER BY city
+2026-06-26 11:43:51.295 [http-nio-10010-exec-3] DEBUG com.jscm.yxtyg.mapper.DashboardMapper.getAllCities - ==> Parameters: 
+2026-06-26 11:43:51.297 [http-nio-10010-exec-3] DEBUG com.jscm.yxtyg.mapper.DashboardMapper.getAllCities - <==      Total: 0
+2026-06-26 11:43:51.297 [http-nio-10010-exec-3] DEBUG com.jscm.yxtyg.service.impl.DashboardServiceImpl - 获取到0个地市
+2026-06-26 11:43:51.298 [http-nio-10010-exec-3] DEBUG c.j.yxtyg.mapper.DashboardMapper.countDemandByCity - ==>  Preparing: SELECT city, COUNT(*) as count FROM t_work_order WHERE LEFT(order_no, 6) = ? GROUP BY city ORDER BY count DESC
+2026-06-26 11:43:51.299 [http-nio-10010-exec-3] DEBUG c.j.yxtyg.mapper.DashboardMapper.countDemandByCity - ==> Parameters: 202606(String)
+2026-06-26 11:43:51.302 [http-nio-10010-exec-3] DEBUG c.j.yxtyg.mapper.DashboardMapper.countDemandByCity - <==      Total: 0
+2026-06-26 11:43:51.309 [http-nio-10010-exec-3] DEBUG c.jscm.yxtyg.mapper.ReviewMeetingMapper.selectList - ==>  Preparing: SELECT id,demand_no,title,meeting_time,participants,content,create_time,update_time FROM t_review_meeting WHERE (meeting_time LIKE ?)
+2026-06-26 11:43:51.310 [http-nio-10010-exec-3] DEBUG c.jscm.yxtyg.mapper.ReviewMeetingMapper.selectList - ==> Parameters: 2026-06%(String)
+2026-06-26 11:43:51.312 [http-nio-10010-exec-3] DEBUG c.jscm.yxtyg.mapper.ReviewMeetingMapper.selectList - <==      Total: 0
+2026-06-26 11:43:51.313 [http-nio-10010-exec-3] DEBUG c.j.y.mapper.DashboardMapper.countTrainingByCity - ==>  Preparing: SELECT city, SUM(record_count) as count FROM t_training_report WHERE report_month = ? GROUP BY city ORDER BY count DESC
+2026-06-26 11:43:51.314 [http-nio-10010-exec-3] DEBUG c.j.y.mapper.DashboardMapper.countTrainingByCity - ==> Parameters: 2026-06(String)
+2026-06-26 11:43:51.317 [http-nio-10010-exec-3] DEBUG c.j.y.mapper.DashboardMapper.countTrainingByCity - <==      Total: 0
+2026-06-26 11:43:51.318 [http-nio-10010-exec-3] INFO  com.jscm.yxtyg.service.impl.DashboardServiceImpl - 看板数据获取完成，月份：202606
