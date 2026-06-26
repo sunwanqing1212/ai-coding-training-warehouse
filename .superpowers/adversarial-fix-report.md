@@ -1,7 +1,7 @@
 # 需求信息批量导入功能对抗性评审修复报告
 
 - **分支：** `fix/requirement-import-adversarial-review`
-- **提交：** `d70602620d46506cd3fa8987e1846d6d1e60cd86`（代码修复提交；报告本身在后续提交中补充）
+- **提交：** `e42a25e8e9a4a8fcfa5b517093e28ece0aa8b1ff`（代码修复提交；报告本身在后续提交中补充）
 - **状态：** DONE
 
 ---
