@@ -263,4 +263,3 @@ INSERT INTO t_agent_config (agent_code, agent_name, description, temperature, to
 -- =============================================
 -- 脚本执行完成
 -- =============================================
-SELECT '数据库初始化完成' AS result;
