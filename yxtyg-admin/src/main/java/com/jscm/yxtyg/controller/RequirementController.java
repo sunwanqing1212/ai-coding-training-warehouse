@@ -1,11 +1,17 @@
 package com.jscm.yxtyg.controller;
 
 import com.jscm.yxtyg.common.Result;
+import com.jscm.yxtyg.service.RequirementService;
+import com.jscm.yxtyg.vo.RequirementImportResultVO;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.multipart.MultipartFile;
 
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
@@ -19,6 +25,9 @@ import java.net.URLEncoder;
 @RestController
 @RequestMapping("/api/requirement")
 public class RequirementController {
+
+    @Autowired
+    private RequirementService requirementService;
 
     /**
      * 下载需求信息导入模板
@@ -42,5 +51,18 @@ public class RequirementController {
             log.error("下载需求信息导入模板失败", e);
             response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
         }
+    }
+
+    /**
+     * 批量导入需求信息
+     */
+    @PostMapping("/import")
+    public Result<RequirementImportResultVO> importExcel(@RequestParam("file") MultipartFile file) {
+        log.info("批量导入需求信息，文件名：{}", file.getOriginalFilename());
+        RequirementImportResultVO result = requirementService.importExcel(file);
+        if (Boolean.FALSE.equals(result.getSuccess())) {
+            return Result.success("导入失败，请修正后重新上传", result);
+        }
+        return Result.success("导入成功", result);
     }
 }
