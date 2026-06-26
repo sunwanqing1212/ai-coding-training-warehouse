@@ -115,6 +115,8 @@ public class RequirementServiceImpl extends ServiceImpl<RequirementMapper, Requi
             requirement.setInitialAmount(new BigDecimal(dto.getInitialAmount().trim()));
             requirement.setStatus(0);
             requirement.setImportBatchNo(batchNo);
+            // TODO: 当前系统无认证上下文，临时使用 system；接入登录后替换为实际导入人
+            requirement.setCreateBy("system");
             requirement.setCreateTime(LocalDateTime.now());
             requirement.setUpdateTime(LocalDateTime.now());
             entityList.add(requirement);

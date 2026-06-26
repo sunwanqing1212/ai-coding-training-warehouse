@@ -21,7 +21,6 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @SpringBootTest
-@Transactional
 public class RequirementServiceImplTest {
 
     @Autowired
@@ -30,6 +29,7 @@ public class RequirementServiceImplTest {
     @Autowired
     private RequirementMapper requirementMapper;
 
+    @Transactional
     @Test
     public void testImportSuccess() throws Exception {
         List<RequirementImportDTO> list = new ArrayList<>();
@@ -56,6 +56,8 @@ public class RequirementServiceImplTest {
 
     @Test
     public void testImportWithValidationError() throws Exception {
+        long countBefore = requirementMapper.selectCount(null);
+
         List<RequirementImportDTO> list = new ArrayList<>();
         RequirementImportDTO dto = new RequirementImportDTO();
         dto.setRequirementName(""); // 必填为空
@@ -72,10 +74,11 @@ public class RequirementServiceImplTest {
         assertEquals(0, result.getSuccessCount());
         assertTrue(result.getFailCount() > 0);
 
-        List<Requirement> requirements = requirementMapper.selectList(null);
-        assertEquals(0, requirements.size()); // 整批回滚
+        long countAfter = requirementMapper.selectCount(null);
+        assertEquals(countBefore, countAfter); // 未写入任何数据
     }
 
+    @Transactional
     @Test
     public void testImportInvalidFileType() {
         MockMultipartFile file = new MockMultipartFile(
@@ -84,6 +87,18 @@ public class RequirementServiceImplTest {
 
         assertFalse(result.getSuccess());
         assertEquals(1, result.getFailCount());
+    }
+
+    @Transactional
+    @Test
+    public void testImportEmptySheet() throws Exception {
+        MockMultipartFile file = createExcelFile(new ArrayList<>());
+        RequirementImportResultVO result = requirementService.importExcel(file);
+
+        assertFalse(result.getSuccess());
+        assertEquals(0, result.getSuccessCount());
+        assertTrue(result.getFailures().stream()
+                .anyMatch(failure -> failure.getReason().contains("未读取到有效数据")));
     }
 
     private MockMultipartFile createExcelFile(List<RequirementImportDTO> list) throws Exception {

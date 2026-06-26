@@ -45,7 +45,7 @@
         </el-table>
       </div>
 
-      <el-card shadow="never" style="margin-top: 15px; background-color: #f5f7fa">
+      <el-card shadow="never" class="tips-card">
         <div class="tips-title">导入说明</div>
         <ul class="tips-list">
           <li>仅支持 .xlsx 和 .xls 格式的 Excel 文件</li>
@@ -112,9 +112,8 @@ export default {
         } else {
           this.$message.warning(res.message || '导入失败，请修正后重新上传')
         }
-      } else {
-        this.$message.error(res.message || '导入失败')
       }
+      // 非 200 由 request 拦截器统一提示，不再重复弹窗
     },
     handleImportError() {
       this.$message.error('导入请求失败')
@@ -130,6 +129,10 @@ export default {
 }
 .result-section {
   margin-top: 15px;
+}
+.tips-card {
+  margin-top: 15px;
+  background-color: #f5f7fa;
 }
 .tips-title {
   font-weight: 600;

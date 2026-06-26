@@ -17,6 +17,7 @@ import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 
 /**
  * 需求信息控制器
@@ -39,7 +40,7 @@ public class RequirementController {
         response.setContentType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
         response.setCharacterEncoding("utf-8");
         try (InputStream inputStream = resource.getInputStream()) {
-            String fileName = URLEncoder.encode("requirement_import_template.xlsx", "UTF-8").replaceAll("\\+", "%20");
+            String fileName = URLEncoder.encode("requirement_import_template.xlsx", StandardCharsets.UTF_8.name()).replaceAll("\\+", "%20");
             response.setHeader("Content-Disposition", "attachment; filename=" + fileName);
             byte[] buffer = new byte[1024];
             int len;
@@ -61,6 +62,12 @@ public class RequirementController {
         log.info("批量导入需求信息，文件名：{}", file.getOriginalFilename());
         RequirementImportResultVO result = requirementService.importExcel(file);
         if (Boolean.FALSE.equals(result.getSuccess())) {
+            // 文件类型错误按规范返回 Result.error
+            boolean isFileTypeError = result.getFailures().stream()
+                    .anyMatch(failure -> "仅支持 .xlsx 和 .xls 文件".equals(failure.getReason()));
+            if (isFileTypeError) {
+                return Result.error("仅支持 .xlsx 和 .xls 文件");
+            }
             return Result.success("导入失败，请修正后重新上传", result);
         }
         return Result.success("导入成功", result);

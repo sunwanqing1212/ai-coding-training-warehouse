@@ -38,10 +38,10 @@ public class RequirementImportValidator {
         }
 
         // 初核工作量
-        BigDecimal workload = parsePositiveDecimal(dto.getInitialWorkload(), "初核工作量（人天）", failures, rowIndex);
+        parsePositiveDecimal(dto.getInitialWorkload(), "初核工作量（人天）", failures, rowIndex, new BigDecimal("99999999.99"));
 
         // 初核金额
-        BigDecimal amount = parsePositiveDecimal(dto.getInitialAmount(), "初核金额（元）", failures, rowIndex);
+        parsePositiveDecimal(dto.getInitialAmount(), "初核金额（元）", failures, rowIndex, new BigDecimal("9999999999.99"));
 
         // 备注
         if (StringUtils.hasText(dto.getRemark()) && dto.getRemark().length() > 500) {
@@ -52,7 +52,8 @@ public class RequirementImportValidator {
     }
 
     private static BigDecimal parsePositiveDecimal(String value, String fieldName,
-                                                    List<RequirementImportFailureVO> failures, int rowIndex) {
+                                                    List<RequirementImportFailureVO> failures, int rowIndex,
+                                                    BigDecimal maxValue) {
         if (!StringUtils.hasText(value)) {
             failures.add(buildFailure(rowIndex, fieldName, "不能为空"));
             return null;
@@ -66,6 +67,11 @@ public class RequirementImportValidator {
             // 最多 2 位小数
             if (decimal.scale() > 2) {
                 failures.add(buildFailure(rowIndex, fieldName, "最多保留2位小数"));
+                return null;
+            }
+            // 数值上限校验
+            if (decimal.compareTo(maxValue) > 0) {
+                failures.add(buildFailure(rowIndex, fieldName, "数值超出允许范围"));
                 return null;
             }
             return decimal;

@@ -25,6 +25,10 @@ service.interceptors.request.use(
 service.interceptors.response.use(
   response => {
     const res = response.data
+    // blob 响应直接返回数据，避免误报
+    if (response.config.responseType === 'blob') {
+      return res
+    }
     if (res.code !== 200) {
       // 业务错误（非200），使用顶部通知框提示，3秒后消失
       Notification({
