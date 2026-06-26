@@ -86,3 +86,8 @@ vector:
     - 已回复
     - 关闭
     - 已完成
+
+# 需求导入配置
+requirement:
+  import:
+    max-rows: 1000

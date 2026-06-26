@@ -13,31 +13,31 @@ import lombok.Data;
 @Data
 public class RequirementImportDTO {
 
-    @ExcelProperty("需求名称")
+    @ExcelProperty(index = 0, value = "需求名称")
     @ColumnWidth(30)
     private String requirementName;
 
-    @ExcelProperty("需求描述")
+    @ExcelProperty(index = 1, value = "需求描述")
     @ColumnWidth(50)
     private String requirementDesc;
 
-    @ExcelProperty("产品经理")
+    @ExcelProperty(index = 2, value = "产品经理")
     @ColumnWidth(15)
     private String productManager;
 
-    @ExcelProperty("归属系统")
+    @ExcelProperty(index = 3, value = "归属系统")
     @ColumnWidth(20)
     private String belongSystem;
 
-    @ExcelProperty("初核工作量（人天）")
+    @ExcelProperty(index = 4, value = "初核工作量（人天）")
     @ColumnWidth(20)
     private String initialWorkload;
 
-    @ExcelProperty("初核金额（元）")
+    @ExcelProperty(index = 5, value = "初核金额（元）")
     @ColumnWidth(20)
     private String initialAmount;
 
-    @ExcelProperty("备注")
+    @ExcelProperty(index = 6, value = "备注")
     @ColumnWidth(30)
     private String remark;
 }

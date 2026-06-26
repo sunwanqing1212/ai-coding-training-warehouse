@@ -23,8 +23,11 @@ public class RequirementImportResultVO implements Serializable {
     /** 成功条数 */
     private Integer successCount;
 
-    /** 失败条数 */
+    /** 失败条数（按行去重） */
     private Integer failCount;
+
+    /** 错误条数（含同一行内的多处错误） */
+    private Integer errorCount;
 
     /** 失败明细 */
     private List<RequirementImportFailureVO> failures = new ArrayList<>();

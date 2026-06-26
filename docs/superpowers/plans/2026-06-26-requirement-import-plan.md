@@ -48,6 +48,7 @@
 | `yxtyg-web/src/views/Requirement.vue` | 新建 | 需求信息导入页面 |
 | `yxtyg-web/src/router/index.js` | 修改 | 新增 `/requirement` 路由 |
 | `yxtyg-web/src/App.vue` | 修改 | 在侧边栏新增「需求信息管理」菜单项 |
+| `yxtyg-web/src/utils/request.js` | 修改 | 支持 blob 响应直接返回原始响应，便于模板下载错误处理 |
 
 ---
 

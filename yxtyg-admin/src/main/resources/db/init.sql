@@ -280,6 +280,7 @@ CREATE TABLE IF NOT EXISTS t_requirement (
     create_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
     update_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
     PRIMARY KEY (id),
+    UNIQUE KEY uk_requirement_name_pm_system (requirement_name, product_manager, belong_system),
     KEY idx_status (status),
     KEY idx_product_manager (product_manager),
     KEY idx_belong_system (belong_system),

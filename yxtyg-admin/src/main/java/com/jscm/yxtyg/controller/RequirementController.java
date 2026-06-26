@@ -1,6 +1,7 @@
 package com.jscm.yxtyg.controller;
 
 import com.jscm.yxtyg.common.Result;
+import com.jscm.yxtyg.exception.InvalidFileTypeException;
 import com.jscm.yxtyg.service.RequirementService;
 import com.jscm.yxtyg.vo.RequirementImportResultVO;
 import lombok.extern.slf4j.Slf4j;
@@ -30,8 +31,13 @@ public class RequirementController {
     @Autowired
     private RequirementService requirementService;
 
+    // TODO: 接入认证后，此处需校验当前登录用户并传入 Service 作为 create_by；
+    //       生产环境应限制只有具备「需求管理」权限的用户才能调用导入接口。
+
     /**
-     * 下载需求信息导入模板
+     * 下载需求信息导入模板。
+     * 模板文件由 {@code com.jscm.yxtyg.util.RequirementTemplateGenerator} 生成，
+     * 修改表头或示例数据后请重新运行该生成器。
      */
     @GetMapping("/template")
     public void downloadTemplate(HttpServletResponse response) {
@@ -60,16 +66,19 @@ public class RequirementController {
     @PostMapping("/import")
     public Result<RequirementImportResultVO> importExcel(@RequestParam("file") MultipartFile file) {
         log.info("批量导入需求信息，文件名：{}", file.getOriginalFilename());
-        RequirementImportResultVO result = requirementService.importExcel(file);
-        if (Boolean.FALSE.equals(result.getSuccess())) {
-            // 文件类型错误按规范返回 Result.error
-            boolean isFileTypeError = result.getFailures().stream()
-                    .anyMatch(failure -> "仅支持 .xlsx 和 .xls 文件".equals(failure.getReason()));
-            if (isFileTypeError) {
-                return Result.error("仅支持 .xlsx 和 .xls 文件");
+        try {
+            // TODO: 当前系统无认证上下文，临时使用 system；接入登录后替换为实际导入人
+            RequirementImportResultVO result = requirementService.importExcel(file, "system");
+            if (Boolean.FALSE.equals(result.getSuccess())) {
+                return Result.success("导入失败，请修正后重新上传", result);
             }
-            return Result.success("导入失败，请修正后重新上传", result);
+            return Result.success("导入成功", result);
+        } catch (InvalidFileTypeException e) {
+            log.warn("文件类型错误：{}", file.getOriginalFilename());
+            return Result.error("仅支持 .xlsx 和 .xls 文件");
+        } catch (Exception e) {
+            log.error("批量导入需求信息异常", e);
+            return Result.error("导入失败，请稍后重试");
         }
-        return Result.success("导入成功", result);
     }
 }

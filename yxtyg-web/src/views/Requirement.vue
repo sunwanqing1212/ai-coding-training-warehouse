@@ -50,6 +50,7 @@
         <ul class="tips-list">
           <li>仅支持 .xlsx 和 .xls 格式的 Excel 文件</li>
           <li>请使用「下载模板」获取标准导入模板</li>
+          <li>单次导入最多 1000 条数据</li>
           <li>需求名称、产品经理、归属系统、初核工作量、初核金额为必填项</li>
           <li>初核工作量和初核金额必须大于 0，最多保留 2 位小数</li>
           <li>任何一行数据校验失败，整批数据都不会导入</li>
@@ -73,15 +74,14 @@ export default {
   computed: {
     resultDescription() {
       if (!this.importResult) return ''
-      const { totalRows, successCount, failCount } = this.importResult
-      return `共 ${totalRows} 条，成功 ${successCount} 条，失败 ${failCount} 条`
+      const { totalRows, successCount, failCount, errorCount } = this.importResult
+      return `共 ${totalRows} 条，成功 ${successCount} 条，失败 ${failCount} 条（含 ${errorCount || 0} 处错误）`
     }
   },
   methods: {
     handleDownloadTemplate() {
       this.downloadLoading = true
-      downloadTemplate().then(res => {
-        const blob = new Blob([res], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' })
+      downloadTemplate().then(blob => {
         const link = document.createElement('a')
         link.href = URL.createObjectURL(blob)
         link.download = 'requirement_import_template.xlsx'
@@ -90,8 +90,8 @@ export default {
         document.body.removeChild(link)
         URL.revokeObjectURL(link.href)
         this.$message.success('模板下载成功')
-      }).catch(() => {
-        this.$message.error('模板下载失败')
+      }).catch(err => {
+        this.$message.error(err.message || '模板下载失败')
       }).finally(() => {
         this.downloadLoading = false
       })
@@ -115,8 +115,10 @@ export default {
       }
       // 非 200 由 request 拦截器统一提示，不再重复弹窗
     },
-    handleImportError() {
-      this.$message.error('导入请求失败')
+    handleImportError(error) {
+      const status = error && error.status ? error.status : ''
+      const message = (error && error.message) || error || '导入请求失败'
+      this.$message.error(`导入失败：HTTP ${status} ${message}`)
     }
   }
 }

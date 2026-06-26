@@ -11,8 +11,9 @@ public interface RequirementService {
     /**
      * 批量导入需求信息
      *
-     * @param file Excel 文件
+     * @param file     Excel 文件
+     * @param createBy 导入人
      * @return 导入结果
      */
-    RequirementImportResultVO importExcel(MultipartFile file);
+    RequirementImportResultVO importExcel(MultipartFile file, String createBy);
 }
