@@ -1,0 +1,98 @@
+package com.jscm.yxtyg.service;
+
+import com.alibaba.excel.EasyExcel;
+import com.jscm.yxtyg.dto.RequirementImportDTO;
+import com.jscm.yxtyg.entity.Requirement;
+import com.jscm.yxtyg.mapper.RequirementMapper;
+import com.jscm.yxtyg.vo.RequirementImportResultVO;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.mock.web.MockMultipartFile;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.util.ArrayList;
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+@SpringBootTest
+@Transactional
+public class RequirementServiceImplTest {
+
+    @Autowired
+    private RequirementService requirementService;
+
+    @Autowired
+    private RequirementMapper requirementMapper;
+
+    @Test
+    public void testImportSuccess() throws Exception {
+        List<RequirementImportDTO> list = new ArrayList<>();
+        RequirementImportDTO dto = new RequirementImportDTO();
+        dto.setRequirementName("测试需求1");
+        dto.setProductManager("张三");
+        dto.setBelongSystem("CRM系统");
+        dto.setInitialWorkload("5.5");
+        dto.setInitialAmount("10000");
+        list.add(dto);
+
+        MockMultipartFile file = createExcelFile(list);
+        RequirementImportResultVO result = requirementService.importExcel(file);
+
+        assertTrue(result.getSuccess());
+        assertEquals(1, result.getSuccessCount());
+        assertEquals(0, result.getFailCount());
+
+        List<Requirement> requirements = requirementMapper.selectList(null);
+        assertEquals(1, requirements.size());
+        assertEquals("测试需求1", requirements.get(0).getRequirementName());
+        assertEquals(0, requirements.get(0).getStatus());
+    }
+
+    @Test
+    public void testImportWithValidationError() throws Exception {
+        List<RequirementImportDTO> list = new ArrayList<>();
+        RequirementImportDTO dto = new RequirementImportDTO();
+        dto.setRequirementName(""); // 必填为空
+        dto.setProductManager("李四");
+        dto.setBelongSystem("ERP系统");
+        dto.setInitialWorkload("-1"); // 负数
+        dto.setInitialAmount("10000");
+        list.add(dto);
+
+        MockMultipartFile file = createExcelFile(list);
+        RequirementImportResultVO result = requirementService.importExcel(file);
+
+        assertFalse(result.getSuccess());
+        assertEquals(0, result.getSuccessCount());
+        assertTrue(result.getFailCount() > 0);
+
+        List<Requirement> requirements = requirementMapper.selectList(null);
+        assertEquals(0, requirements.size()); // 整批回滚
+    }
+
+    @Test
+    public void testImportInvalidFileType() {
+        MockMultipartFile file = new MockMultipartFile(
+                "file", "test.txt", "text/plain", "invalid content".getBytes());
+        RequirementImportResultVO result = requirementService.importExcel(file);
+
+        assertFalse(result.getSuccess());
+        assertEquals(1, result.getFailCount());
+    }
+
+    private MockMultipartFile createExcelFile(List<RequirementImportDTO> list) throws Exception {
+        ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
+        EasyExcel.write(outputStream, RequirementImportDTO.class)
+                .sheet("需求信息")
+                .doWrite(list);
+        return new MockMultipartFile(
+                "file", "test.xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                new ByteArrayInputStream(outputStream.toByteArray()));
+    }
+}
